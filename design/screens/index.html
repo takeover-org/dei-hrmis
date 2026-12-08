@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff Portal drawings</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="html/kit.css">
+<style>
+  body { background: var(--canvas); }
+  .wrap { max-width: 1520px; margin: 0 auto; padding: 32px 16px 64px; }
+  .intro { max-width: 760px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+  h2.group { margin: 32px 0 14px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .desks { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  figure { display: flex; flex-direction: column; gap: 10px; }
+  figure a.shot { display: block; border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-card); background: var(--card); }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; flex-direction: column; gap: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <p class="t-sup muted">Directorate for Ethics and Integrity · draft for review · 7 December 2026</p>
+    <h1 class="t-page">Staff Portal: first drawings</h1>
+    <p>The office's own day-to-day tool. Payroll and the official establishment record stay in the Government HCM system.</p>
+    <p class="t-sup muted">All names, numbers and dates are made up for the drawing. Click any picture to open the live page.</p>
+  </header>
+
+  <h2 class="t-h2 group">On a phone · every staff member</h2>
+  <div class="phones">
+    <figure><a class="shot" href="html/Phone-SignIn.html"><img src="png/Phone-SignIn.png" alt="Sign in screen" loading="lazy"></a><figcaption><span class="b">1. Sign in</span><span class="t-sup muted">Staff number or email, and a password</span></figcaption></figure>
+    <figure><a class="shot" href="html/Phone-Home-Staff.html"><img src="png/Phone-Home-Staff.png" alt="Staff home screen" loading="lazy"></a><figcaption><span class="b">2. Home</span><span class="t-sup muted">Today's fingerprint sign-in, leave left, my requests</span></figcaption></figure>
+    <figure><a class="shot" href="html/Phone-Leave-Apply.html"><img src="png/Phone-Leave-Apply.png" alt="Apply for leave" loading="lazy"></a><figcaption><span class="b">3. Apply for leave</span><span class="t-sup muted">Pick the type, two dates, who covers</span></figcaption></figure>
+    <figure><a class="shot" href="html/Phone-OutOfOffice.html"><img src="png/Phone-OutOfOffice.png" alt="Leave the office" loading="lazy"></a><figcaption><span class="b">4. Leave the office</span><span class="t-sup muted">Short permission or field duty</span></figcaption></figure>
+  </div>
+
+  <h2 class="t-h2 group">On a phone · Head of Unit</h2>
+  <div class="phones">
+    <figure><a class="shot" href="html/Phone-Approvals.html"><img src="png/Phone-Approvals.png" alt="Approvals list" loading="lazy"></a><figcaption><span class="b">5. Approvals</span><span class="t-sup muted">Everything waiting, and who is in today</span></figcaption></figure>
+    <figure><a class="shot" href="html/Phone-Approval-Record.html"><img src="png/Phone-Approval-Record.png" alt="One leave request" loading="lazy"></a><figcaption><span class="b">6. One request</span><span class="t-sup muted">Recommend or send back, in one tap</span></figcaption></figure>
+  </div>
+
+  <h2 class="t-h2 group">On a laptop · HR office</h2>
+  <div class="desks">
+    <figure><a class="shot" href="html/Desk-HR-Home.html"><img src="png/Desk-HR-Home.png" alt="HR dashboard" loading="lazy"></a><figcaption><span class="b">7. HR home</span><span class="t-sup muted">Who is in, who is away, what needs attention</span></figcaption></figure>
+    <figure><a class="shot" href="html/Desk-Leave.html"><img src="png/Desk-Leave.png" alt="Leave approvals for HR" loading="lazy"></a><figcaption><span class="b">8. Leave approvals</span><span class="t-sup muted">HR approves what Heads of Unit recommended</span></figcaption></figure>
+    <figure><a class="shot" href="html/Desk-Staff.html"><img src="png/Desk-Staff.png" alt="Staff records" loading="lazy"></a><figcaption><span class="b">9. Staff records and files</span><span class="t-sup muted">The list stays put; one person opens beside it</span></figcaption></figure>
+    <figure><a class="shot" href="html/Desk-Attendance.html"><img src="png/Desk-Attendance.png" alt="Attendance register" loading="lazy"></a><figcaption><span class="b">10. Attendance register</span><span class="t-sup muted">Filled from the fingerprint machine, confirmed by each Head of Unit</span></figcaption></figure>
+  </div>
+</div>
+</body>
+</html>

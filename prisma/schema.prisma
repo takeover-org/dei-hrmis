@@ -1,0 +1,493 @@
+// DEI Staff Portal: database schema.
+// Rules: nothing is hard-deleted (archive, cancel or end with a reason); every change is written to AuditLog;
+// business dates are stored as dates (Africa/Kampala), instants as UTC timestamps.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Organisation ----------
+
+model Department {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  headStaffId String?      @unique
+  head        Staff?       @relation("DepartmentHead", fields: [headStaffId], references: [id])
+  units       Unit[]
+  staff       Staff[]      @relation("StaffDepartment")
+  vacancies   Vacancy[]
+  archivedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Unit {
+  id           String     @id @default(cuid())
+  name         String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  staff        Staff[]
+  archivedAt   DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@unique([departmentId, name])
+}
+
+enum Gender {
+  FEMALE
+  MALE
+}
+
+enum Terms {
+  PERMANENT
+  CONTRACT
+  PROBATION
+  TEMPORARY
+}
+
+enum StaffStatus {
+  SERVING
+  RETIRED
+  RESIGNED
+  DISMISSED
+  TRANSFERRED
+  CONTRACT_ENDED
+  DECEASED
+}
+
+model Staff {
+  id             String       @id @default(cuid())
+  staffNo        String       @unique
+  firstName      String
+  lastName       String
+  otherNames     String?
+  gender         Gender
+  dateOfBirth    DateTime?    @db.Date
+  phone          String?
+  email          String?      @unique
+  machineUserId  String?      @unique // the person's number on the fingerprint machine
+  address        String?
+  nextOfKinName  String?
+  nextOfKinPhone String?
+  nextOfKinRelation String?
+  jobTitle       String
+  salaryScale    String // U1 to U8, as in the Public Service salary structure
+  terms          Terms
+  dateJoined     DateTime     @db.Date
+  confirmedOn    DateTime?    @db.Date
+  contractEndsOn DateTime?    @db.Date
+  status         StaffStatus  @default(SERVING)
+  leftOn         DateTime?    @db.Date
+  leftReason     String?
+  departmentId   String
+  department     Department   @relation("StaffDepartment", fields: [departmentId], references: [id])
+  unitId         String?
+  unit           Unit?        @relation(fields: [unitId], references: [id])
+  supervisorId   String?
+  supervisor     Staff?       @relation("Supervisor", fields: [supervisorId], references: [id])
+  supervises     Staff[]      @relation("Supervisor")
+  headOf         Department?  @relation("DepartmentHead")
+  user           User?
+  leaveRequests  LeaveRequest[] @relation("LeaveApplicant")
+  coveringLeave  LeaveRequest[] @relation("LeaveCover")
+  leaveAdjustments LeaveAdjustment[]
+  outOfOffice    OutOfOfficeRequest[]
+  attendance     AttendanceRecord[]
+  documents      StaffDocument[]
+  appraisals     Appraisal[]
+  createdAt      DateTime     @default(now())
+  createdById    String?
+  updatedAt      DateTime     @updatedAt
+  updatedById    String?
+
+  @@index([departmentId])
+  @@index([status])
+}
+
+// ---------- Accounts ----------
+
+enum Role {
+  STAFF        // everyone
+  HEAD_OF_UNIT // recommends requests from the people they supervise
+  HR           // HR office: manages staff, approves leave
+  EXECUTIVE    // Permanent Secretary: sees everything, oversees
+  ADMIN        // system settings and accounts
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  staffId            String    @unique
+  staff              Staff     @relation(fields: [staffId], references: [id])
+  passwordHash       String
+  roles              Role[]
+  active             Boolean   @default(true)
+  mustChangePassword Boolean   @default(true)
+  failedAttempts     Int       @default(0)
+  lockedUntil        DateTime?
+  lastSignInAt       DateTime?
+  // two-step sign-in (an authenticator app): required for HR, the Permanent Secretary and administrators
+  totpSecret         String? // encrypted with APP_SECRET_KEY; set while setting up, kept once switched on
+  totpEnabledAt      DateTime?
+  totpLastStep       Int? // the last 30-second code used, so a code cannot be used twice
+  recoveryCodes      RecoveryCode[]
+  sessions           Session[]
+  notifications      Notification[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique // sha256 of the cookie token; the token itself is never stored
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ip         String?
+  userAgent  String?
+  secondStepAt    DateTime? // when the two-step code was given (null = not yet, or not needed)
+  secondStepFails Int       @default(0)
+
+  @@index([userId])
+}
+
+// One-time codes for when the phone with the authenticator app is lost. Only a hash is kept.
+model RecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// ---------- Leave (Uganda Public Service Standing Orders 2021, section C) ----------
+
+model LeaveType {
+  code              String  @id // ANNUAL, SICK, SPECIAL, MATERNITY, PATERNITY, STUDY, WITHOUT_PAY
+  name              String
+  hint              String
+  daysPerYear       Int? // null = no yearly cap, or set by scale (annual)
+  daysPerEvent      Int? // maternity 60, paternity 7
+  gender            Gender?
+  needsDocumentAfterDays Int?
+  sortOrder         Int
+  active            Boolean @default(true)
+  requests          LeaveRequest[]
+  adjustments       LeaveAdjustment[]
+}
+
+model AnnualEntitlement {
+  salaryScale String @id // U1 .. U8
+  days        Int
+}
+
+enum LeaveStatus {
+  SUBMITTED   // waiting for the Head of Unit
+  RECOMMENDED // waiting for the HR office
+  APPROVED
+  RETURNED    // sent back with a note
+  CANCELLED   // withdrawn by the applicant or HR, with a reason
+}
+
+model LeaveRequest {
+  id              String      @id @default(cuid())
+  staffId         String
+  staff           Staff       @relation("LeaveApplicant", fields: [staffId], references: [id])
+  typeCode        String
+  type            LeaveType   @relation(fields: [typeCode], references: [code])
+  firstDay        DateTime    @db.Date
+  lastDay         DateTime    @db.Date
+  returnDay       DateTime    @db.Date
+  workingDays     Int
+  coverStaffId    String?
+  cover           Staff?      @relation("LeaveCover", fields: [coverStaffId], references: [id])
+  note            String?
+  status          LeaveStatus
+  submittedAt     DateTime    @default(now())
+  recommendedById String?
+  recommendedAt   DateTime?
+  decidedById     String?
+  decidedAt       DateTime?
+  returnNote      String?
+  cancelReason    String?
+  idempotencyKey  String      @unique
+  updatedAt       DateTime    @updatedAt
+
+  @@index([staffId, firstDay])
+  @@index([status])
+}
+
+model LeaveAdjustment {
+  id        String    @id @default(cuid())
+  staffId   String
+  staff     Staff     @relation(fields: [staffId], references: [id])
+  typeCode  String
+  type      LeaveType @relation(fields: [typeCode], references: [code])
+  year      Int
+  days      Int // positive adds days (carried forward), negative removes
+  reason    String
+  byUserId  String
+  createdAt DateTime  @default(now())
+
+  @@index([staffId, year])
+}
+
+model PublicHoliday {
+  date      DateTime @id @db.Date
+  name      String
+  createdAt DateTime @default(now())
+}
+
+// ---------- Out of office ----------
+
+enum OutKind {
+  PERMISSION // back the same day
+  FIELD_DUTY // official work away
+}
+
+enum OutStatus {
+  SUBMITTED
+  APPROVED
+  RETURNED
+  CANCELLED
+}
+
+model OutOfOfficeRequest {
+  id             String    @id @default(cuid())
+  staffId        String
+  staff          Staff     @relation(fields: [staffId], references: [id])
+  kind           OutKind
+  day            DateTime  @db.Date
+  lastDay        DateTime  @db.Date
+  leaveAt        String // HH:MM, Kampala time
+  backAt         String
+  place          String
+  purpose        String
+  status         OutStatus
+  decidedById    String?
+  decidedAt      DateTime?
+  returnNote     String?
+  cancelReason   String?
+  idempotencyKey String    @unique
+  submittedAt    DateTime  @default(now())
+
+  @@index([staffId, day])
+  @@index([status])
+}
+
+// ---------- Attendance (from the fingerprint machine) ----------
+
+enum AttendanceSource {
+  FINGERPRINT
+  CORRECTION
+}
+
+model AttendanceRecord {
+  id            String           @id @default(cuid())
+  staffId       String
+  staff         Staff            @relation(fields: [staffId], references: [id])
+  day           DateTime         @db.Date
+  firstIn       DateTime?
+  lastOut       DateTime?
+  source        AttendanceSource
+  importId      String?
+  import        AttendanceImport? @relation(fields: [importId], references: [id])
+  confirmedById String?
+  confirmedAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([staffId, day])
+  @@index([day])
+}
+
+model AttendanceImport {
+  id          String             @id @default(cuid())
+  fileName    String
+  rowsRead    Int
+  rowsMatched Int
+  unmatched   Json
+  byUserId    String
+  createdAt   DateTime           @default(now())
+  records     AttendanceRecord[]
+}
+
+// ---------- Staff files ----------
+
+model StaffDocument {
+  id          String    @id @default(cuid())
+  staffId     String
+  staff       Staff     @relation(fields: [staffId], references: [id])
+  category    String
+  title       String
+  storageKey  String    @unique
+  mimeType    String
+  sizeBytes   Int
+  restricted  Boolean   @default(false) // e.g. national ID copies: HR managers only
+  uploadedById String
+  createdAt   DateTime  @default(now())
+  archivedAt  DateTime?
+  archiveReason String?
+
+  @@index([staffId])
+}
+
+// ---------- Appraisals (one a year, financial year July to June) ----------
+
+enum AppraisalStatus {
+  PLANNING       // the staff member writes their targets
+  TARGETS_SENT   // waiting for the appraiser to agree them
+  TARGETS_AGREED // the year's work; at the end the staff member scores themselves
+  SELF_DONE      // waiting for the appraiser's scores
+  RATED          // scored; the HR office files it
+  FILED
+}
+
+model Appraisal {
+  id               String          @id @default(cuid())
+  staffId          String
+  staff            Staff           @relation(fields: [staffId], references: [id])
+  fyStart          Int // 2026 = financial year 2026/27 (1 July 2026 to 30 June 2027)
+  status           AppraisalStatus @default(PLANNING)
+  returnNote       String?
+  targetsSentAt    DateTime?
+  targetsAgreedAt  DateTime?
+  targetsAgreedById String?
+  selfDoneAt       DateTime?
+  ratedAt          DateTime?
+  ratedById        String?
+  appraiserComment String?
+  staffComment     String?
+  filedAt          DateTime?
+  filedById        String?
+  targets          AppraisalTarget[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@unique([staffId, fyStart])
+  @@index([fyStart, status])
+}
+
+model AppraisalTarget {
+  id          String    @id @default(cuid())
+  appraisalId String
+  appraisal   Appraisal @relation(fields: [appraisalId], references: [id])
+  position    Int
+  objective   String
+  measure     String
+  selfScore   Int? // 1 to 5
+  selfNote    String?
+  score       Int? // 1 to 5, by the appraiser
+  note        String?
+  archivedAt  DateTime? // removed while planning
+
+  @@index([appraisalId])
+}
+
+// ---------- Recruitment ----------
+
+enum VacancyStatus {
+  OPEN
+  CLOSED    // no more applications; shortlisting and interviews
+  FILLED
+  CANCELLED
+}
+
+model Vacancy {
+  id           String        @id @default(cuid())
+  title        String
+  departmentId String
+  department   Department    @relation(fields: [departmentId], references: [id])
+  salaryScale  String
+  terms        Terms
+  posts        Int           @default(1)
+  closesOn     DateTime      @db.Date
+  notes        String?
+  status       VacancyStatus @default(OPEN)
+  statusNote   String?
+  applicants   Applicant[]
+  createdById  String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status])
+}
+
+enum ApplicantStage {
+  APPLIED
+  SHORTLISTED
+  INTERVIEWED
+  APPOINTED
+  NOT_TAKEN
+  WITHDRAWN
+}
+
+model Applicant {
+  id             String         @id @default(cuid())
+  vacancyId      String
+  vacancy        Vacancy        @relation(fields: [vacancyId], references: [id])
+  firstName      String
+  lastName       String
+  gender         Gender
+  phone          String?
+  email          String?
+  qualification  String
+  cvKey          String?        @unique
+  cvMime         String?
+  stage          ApplicantStage @default(APPLIED)
+  interviewOn    DateTime?      @db.Date
+  interviewScore Int? // out of 100
+  note           String?
+  staffId        String?        @unique // set when appointed and added as staff
+  createdById    String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([vacancyId, stage])
+}
+
+// ---------- Cross-cutting ----------
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  title     String
+  body      String
+  link      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+model AuditLog {
+  id          BigInt   @id @default(autoincrement())
+  at          DateTime @default(now())
+  actorUserId String?
+  action      String
+  entity      String
+  entityId    String?
+  detail      Json?
+  ip          String?
+
+  @@index([entity, entityId])
+  @@index([at])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedById String?
+}

@@ -1,0 +1,11 @@
+.git
+node_modules
+.next
+.pgdata
+storage
+test-results
+playwright-report
+design
+.env*
+*.tsbuildinfo
+backups

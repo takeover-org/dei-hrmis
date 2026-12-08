@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff · DEI Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="desk">
+  <header class="appbar">
+    <a class="brand" href="Desk-HR-Home.html"><span class="plate"><img src="assets/dei-mark.png" alt=""></span>Staff Portal</a>
+    <span class="div"></span>
+    <nav class="menu" aria-label="Main">
+      <a href="Desk-HR-Home.html">Home</a>
+      <a class="on" href="Desk-Staff.html" aria-current="page">Staff</a>
+      <a href="Desk-Leave.html">Leave</a>
+      <a href="Desk-Attendance.html">Attendance</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="right">
+      <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Search staff or requests<kbd>/</kbd></div>
+      <a class="round" href="#notifications" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></a>
+      <span class="me" aria-label="Agnes Nansubuga, HR Officer">AN</span>
+    </div>
+  </header>
+  <div class="flag"><i></i><i></i><i></i></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-page">Staff</h1>
+        <p class="muted" style="margin-top:4px">58 people in 5 departments</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-filled" href="#add-staff"><svg class="i i-sm"><use href="#i-plus"/></svg>Add staff member</a>
+      </div>
+    </div>
+
+    <div class="split">
+      <section class="card" aria-label="Staff list">
+        <div class="toolbar">
+          <div class="left">
+            <span class="sel-box">All departments <svg class="i i-sm"><use href="#i-down"/></svg></span>
+            <div class="chips">
+              <button class="chip on">Serving <span class="n">58</span></button>
+              <button class="chip">On contract <span class="n">9</span></button>
+              <button class="chip">Left <span class="n">23</span></button>
+            </div>
+          </div>
+          <span class="t-sup muted">Sorted by name</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Name</th><th>Staff no.</th><th>Job title</th><th>Department</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><span class="who"><span class="ini">RA</span>Ruth Akello</span></td><td>DEI/0098</td><td>Office Attendant</td><td>Finance and Admin.</td><td><span class="pill pill-amber">Ends 31 Jan</span></td></tr>
+            <tr><td><span class="who"><span class="ini">SA</span>Sarah Atim</span></td><td>DEI/0061</td><td>Principal Ethics Officer</td><td>Ethics</td><td><span class="pill pill-green">Serving</span></td></tr>
+            <tr><td><span class="who"><span class="ini">JK</span>Joseph Kato</span></td><td>DEI/0117</td><td>Ethics Officer</td><td>Ethics</td><td><span class="pill pill-plain">On sick leave</span></td></tr>
+            <tr><td><span class="who"><span class="ini">BM</span>Brian Mugisha</span></td><td>DEI/0130</td><td>Driver</td><td>Finance and Admin.</td><td><span class="pill pill-green">Serving</span></td></tr>
+            <tr class="sel"><td><span class="who"><span class="ini">GN</span>Grace Nakato</span></td><td>DEI/0142</td><td>Senior Ethics Officer</td><td>Ethics</td><td><span class="pill pill-green">Serving</span></td></tr>
+            <tr><td><span class="who"><span class="ini">EN</span>Esther Namubiru</span></td><td>DEI/0105</td><td>Religious Affairs Officer</td><td>Religious Affairs</td><td><span class="pill pill-green">Serving</span></td></tr>
+            <tr><td><span class="who"><span class="ini">PO</span>Peter Okello</span></td><td>DEI/0123</td><td>Ethics Officer</td><td>Ethics</td><td><span class="pill pill-green">Serving</span></td></tr>
+            <tr><td><span class="who"><span class="ini">DS</span>David Ssali</span></td><td>DEI/0151</td><td>IT Officer</td><td>Communication</td><td><span class="pill pill-amber">Ends 5 Feb</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pager"><span>1 to 8 of 58</span><span style="display:flex;gap:8px"><a class="round light" href="#prev" aria-label="Previous page"><svg class="i"><use href="#i-left"/></svg></a><a class="round light" href="#next" aria-label="Next page"><svg class="i"><use href="#i-right"/></svg></a></span></div>
+      </section>
+
+      <aside class="card panel" aria-label="Grace Nakato">
+        <div class="panel-top">
+          <div class="panel-id">
+            <span class="ini">GN</span>
+            <div><h2 class="t-h2">Grace Nakato</h2><p class="t-sup muted">Senior Ethics Officer · U4</p></div>
+            <a class="round light panel-x" href="Desk-Staff.html" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></a>
+          </div>
+          <div class="facts">
+            <div><p class="lab">Staff no.</p><p class="val">DEI/0142</p></div>
+            <div><p class="lab">Department</p><p class="val">Ethics</p></div>
+            <div><p class="lab">Supervisor</p><p class="val">Sarah Atim</p></div>
+            <div><p class="lab">Joined</p><p class="val">12 Mar 2019</p></div>
+          </div>
+          <div class="seg compact" role="tablist">
+            <button role="tab" aria-selected="false">Details</button>
+            <button class="on" role="tab" aria-selected="true">Files</button>
+            <button role="tab" aria-selected="false">Leave</button>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <a class="row" href="#f1"><span class="ini ic"><svg class="i i-sm"><use href="#i-file"/></svg></span><span class="grow"><span class="title" style="display:block">Appointment letter</span><span class="sub">PDF · added 12 Mar 2019</span></span><svg class="i i-sm chev"><use href="#i-download"/></svg></a>
+        <a class="row" href="#f2"><span class="ini ic"><svg class="i i-sm"><use href="#i-file"/></svg></span><span class="grow"><span class="title" style="display:block">Confirmation in service</span><span class="sub">PDF · added 4 Jun 2020</span></span><svg class="i i-sm chev"><use href="#i-download"/></svg></a>
+        <a class="row" href="#f3"><span class="ini ic"><svg class="i i-sm"><use href="#i-file"/></svg></span><span class="grow"><span class="title" style="display:block">Academic certificates</span><span class="sub">3 files</span></span><svg class="i i-sm chev"><use href="#i-download"/></svg></a>
+        <a class="row" href="#f4"><span class="ini ic"><svg class="i i-sm"><use href="#i-lock"/></svg></span><span class="grow"><span class="title" style="display:block">National ID copy</span><span class="sub">HR managers only</span></span><svg class="i i-sm chev"><use href="#i-download"/></svg></a>
+        <div class="row"><span class="ini bad"><svg class="i i-sm"><use href="#i-alert"/></svg></span><span class="grow"><span class="title" style="display:block">Next of kin form</span><span class="sub">Not on file</span></span><span class="pill pill-red">Missing</span></div>
+        <div style="padding:12px 16px 16px;display:flex;gap:10px">
+          <a class="btn btn-tonal" style="flex:1" href="#upload"><svg class="i i-sm"><use href="#i-upload"/></svg>Add a file</a>
+          <a class="round light" href="#more" aria-label="More actions" style="width:44px;height:44px"><svg class="i"><use href="#i-more"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

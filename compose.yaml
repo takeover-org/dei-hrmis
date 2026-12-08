@@ -1,0 +1,73 @@
+# DEI Staff Portal on DEI's own server. Settings come from the .env file next to this one (made by deploy/install.sh).
+name: dei-portal
+
+x-db-url: &db-url postgresql://dei:${POSTGRES_PASSWORD:?run deploy/install.sh first}@db:5432/dei_portal
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dei_portal
+      POSTGRES_USER: dei
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/install.sh first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dei -d dei_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # runs once on every start: applies database changes and adds any missing reference data, then stops
+  migrate:
+    build: { context: ., target: tools }
+    environment:
+      DATABASE_URL: *db-url
+    depends_on:
+      db: { condition: service_healthy }
+
+  # for the administrator's scripts: docker compose run --rm tools pnpm first-account
+  tools:
+    build: { context: ., target: tools }
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: *db-url
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?run deploy/install.sh first}
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    build: { context: ., target: app }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: *db-url
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?run deploy/install.sh first}
+    volumes:
+      - files:/app/storage
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    expose:
+      - "3000"
+
+  # the front door: HTTPS certificates and forwarding to the portal
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?run deploy/install.sh first}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  db-data:
+  files:
+  caddy-data:
+  caddy-config:

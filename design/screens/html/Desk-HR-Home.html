@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · DEI Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="desk">
+  <header class="appbar">
+    <a class="brand" href="Desk-HR-Home.html"><span class="plate"><img src="assets/dei-mark.png" alt=""></span>Staff Portal</a>
+    <span class="div"></span>
+    <nav class="menu" aria-label="Main">
+      <a class="on" href="Desk-HR-Home.html" aria-current="page">Home</a>
+      <a href="Desk-Staff.html">Staff</a>
+      <a href="Desk-Leave.html">Leave</a>
+      <a href="Desk-Attendance.html">Attendance</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="right">
+      <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Search staff or requests<kbd>/</kbd></div>
+      <a class="round" href="#notifications" aria-label="Notifications, 3 new"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></a>
+      <span class="me" aria-label="Agnes Nansubuga, HR Officer">AN</span>
+    </div>
+  </header>
+  <div class="flag"><i></i><i></i><i></i></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-page">Good morning, Agnes</h1>
+        <p class="muted" style="margin-top:4px">Monday 7 December 2026 · figures as at 8:40</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-tonal" href="#leave-roster">2027 leave roster</a>
+        <a class="btn btn-filled" href="#add-staff"><svg class="i i-sm"><use href="#i-plus"/></svg>Add staff member</a>
+      </div>
+    </div>
+
+    <section class="dtiles" aria-label="Today">
+      <a class="card dtile" href="Desk-Attendance.html"><span class="lab">In the office</span><span class="num">44 <small>of 58</small></span><span class="foot">See register</span></a>
+      <a class="card dtile" href="#on-leave"><span class="lab">On leave</span><span class="num">5</span><span class="foot">See who</span></a>
+      <a class="card dtile" href="#on-duty"><span class="lab">Out on official duty</span><span class="num">4</span><span class="foot">See where</span></a>
+      <a class="card dtile" href="Desk-Attendance.html?f=missing"><span class="lab">Not signed in yet</span><span class="num">5</span><span class="foot">See who</span></a>
+    </section>
+
+    <div class="cols">
+      <div class="stack">
+        <section class="card" aria-label="Needs your attention">
+          <div class="card-head"><h2 class="t-h2">Needs your attention</h2><span class="t-sup muted">5 items</span></div>
+          <a class="row" href="Desk-Leave.html"><span class="ini"><svg class="i i-sm"><use href="#i-approve"/></svg></span><span class="grow"><span class="title" style="display:block">3 leave requests to approve</span><span class="sub">Recommended by Heads of Unit</span></span><svg class="i chev"><use href="#i-right"/></svg></a>
+          <a class="row" href="#contracts"><span class="ini warn"><svg class="i i-sm"><use href="#i-brief"/></svg></span><span class="grow"><span class="title" style="display:block">2 contracts end within 60 days</span><span class="sub">Ruth Akello on 31 Jan · David Ssali on 5 Feb</span></span><svg class="i chev"><use href="#i-right"/></svg></a>
+          <a class="row" href="#carry-forward"><span class="ini warn"><svg class="i i-sm"><use href="#i-calendar"/></svg></span><span class="grow"><span class="title" style="display:block">14 staff still have annual leave left</span><span class="sub">Carry-forward requests close on 15 December</span></span><svg class="i chev"><use href="#i-right"/></svg></a>
+          <a class="row" href="#roster"><span class="ini"><svg class="i i-sm"><use href="#i-calendar"/></svg></span><span class="grow"><span class="title" style="display:block">Leave roster for 2027 due 31 December</span><span class="sub">3 of 5 departments have sent theirs</span></span><svg class="i chev"><use href="#i-right"/></svg></a>
+          <a class="row" href="#missing-files"><span class="ini bad"><svg class="i i-sm"><use href="#i-file"/></svg></span><span class="grow"><span class="title" style="display:block">4 staff files are missing a document</span><span class="sub">Next of kin form, academic certificates</span></span><svg class="i chev"><use href="#i-right"/></svg></a>
+        </section>
+
+        <section class="card" aria-label="Staff by department">
+          <div class="card-head"><h2 class="t-h2">By department today</h2><a class="t-sup b" style="color:var(--primary)" href="#reports">Full report</a></div>
+          <table class="tbl">
+            <thead><tr><th>Department</th><th class="num">Staff</th><th class="num">In office</th><th class="num">Away</th><th class="num">Not in yet</th><th>Present</th></tr></thead>
+            <tbody>
+              <tr><td class="b">Ethics</td><td class="num">12</td><td class="num">8</td><td class="num">3</td><td class="num">1</td><td><span class="bar"><i style="width:67%"></i></span></td></tr>
+              <tr><td class="b">Religious Affairs</td><td class="num">7</td><td class="num">5</td><td class="num">1</td><td class="num">1</td><td><span class="bar"><i style="width:71%"></i></span></td></tr>
+              <tr><td class="b">Finance and Administration</td><td class="num">24</td><td class="num">19</td><td class="num">3</td><td class="num">2</td><td><span class="bar"><i style="width:79%"></i></span></td></tr>
+              <tr><td class="b">Communication</td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td><span class="bar"><i style="width:83%"></i></span></td></tr>
+              <tr><td class="b">Pornography Control Committee</td><td class="num">9</td><td class="num">7</td><td class="num">1</td><td class="num">1</td><td><span class="bar"><i style="width:78%"></i></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card" aria-label="Away today">
+          <div class="card-head"><h2 class="t-row">Away today</h2><span class="t-sup muted">9</span></div>
+          <div class="row plain"><span class="grow"><span class="title" style="display:block">Joseph Kato</span><span class="sub">Ethics</span></span><span class="pill pill-plain">Sick leave</span></div>
+          <div class="row plain"><span class="grow"><span class="title" style="display:block">Peter Okello</span><span class="sub">Ethics · Mukono</span></span><span class="pill pill-green">Field duty</span></div>
+          <div class="row plain"><span class="grow"><span class="title" style="display:block">Esther Namubiru</span><span class="sub">Religious Affairs · 14:00 to 16:00</span></span><span class="pill pill-amber">Permission</span></div>
+          <a class="row plain" href="#on-leave"><span class="grow t-sup b" style="color:var(--primary)">See all 9</span><svg class="i chev"><use href="#i-right"/></svg></a>
+        </section>
+
+        <section class="card" aria-label="Staff at a glance">
+          <div class="card-head"><h2 class="t-row">Staff at a glance</h2></div>
+          <div class="tiles" style="grid-template-columns:1fr 1fr">
+            <div class="tile"><span class="lab">Women</span><span class="num">27</span></div>
+            <div class="tile"><span class="lab">Men</span><span class="num">31</span></div>
+          </div>
+          <div class="hr"></div>
+          <div class="tiles" style="grid-template-columns:1fr 1fr">
+            <div class="tile"><span class="lab">Permanent</span><span class="num">49</span></div>
+            <div class="tile"><span class="lab">On contract</span><span class="num">9</span></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Birthdays this week">
+          <div class="card-head"><h2 class="t-row">Birthdays this week</h2></div>
+          <div class="row plain"><span class="ini ic"><svg class="i i-sm"><use href="#i-gift"/></svg></span><span class="grow"><span class="title" style="display:block">Brian Mugisha</span><span class="sub">Wednesday 9 Dec</span></span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

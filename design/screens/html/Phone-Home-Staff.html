@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · DEI Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="phone">
+  <div class="flag"><i></i><i></i><i></i></div>
+  <header class="band">
+    <div class="band-top">
+      <div class="who"><span class="plate"><img src="assets/dei-mark.png" alt=""></span>Staff Portal</div>
+      <div class="acts">
+        <a class="round" href="#notifications" aria-label="Notifications, 1 new"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></a>
+      </div>
+    </div>
+    <h1 class="t-title">Good morning, Grace</h1>
+    <p class="sum">Monday 7 December</p>
+  </header>
+
+  <main class="content">
+    <!-- Today: from the fingerprint machine -->
+    <section class="card card-pad" aria-label="Today" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div class="gap8">
+        <p class="t-row">Signed in at 7:52</p>
+        <p class="t-sup muted">Fingerprint, main entrance</p>
+      </div>
+      <span class="pill pill-green">On time</span>
+    </section>
+
+    <!-- Quick ways in -->
+    <section class="card card-pad" aria-label="Quick actions">
+      <div class="ra-row">
+        <a class="ra" href="Phone-Leave-Apply.html"><span class="c main"><svg class="i"><use href="#i-calendar"/></svg></span>Apply for leave</a>
+        <a class="ra" href="Phone-OutOfOffice.html"><span class="c"><svg class="i"><use href="#i-out"/></svg></span>Leave the office</a>
+        <a class="ra" href="#my-files"><span class="c"><svg class="i"><use href="#i-folder"/></svg></span>My files</a>
+      </div>
+    </section>
+
+    <!-- Leave balance -->
+    <section class="card" aria-label="Leave left this year">
+      <div class="card-head"><h2 class="t-row">Leave left in 2026</h2><a class="t-sup b" style="color:var(--primary)" href="#leave">Details</a></div>
+      <div class="tiles">
+        <div class="tile"><span class="lab">Annual</span><span class="num">18 <small>days</small></span></div>
+        <div class="tile"><span class="lab">Special</span><span class="num">10 <small>days</small></span></div>
+        <div class="tile"><span class="lab">Sick taken</span><span class="num">2 <small>days</small></span></div>
+      </div>
+    </section>
+
+    <!-- My requests -->
+    <section class="card" aria-label="Your requests">
+      <div class="card-head"><h2 class="t-row">Your requests</h2><a class="t-sup b" style="color:var(--primary)" href="#requests">See all</a></div>
+      <a class="row" href="#request-1">
+        <span class="ini"><svg class="i i-sm"><use href="#i-calendar"/></svg></span>
+        <span class="grow"><span class="title" style="display:block">Annual leave</span><span class="sub">14 to 18 Dec · 5 days</span></span>
+        <span class="pill pill-amber">Waiting</span>
+      </a>
+      <a class="row" href="#request-2">
+        <span class="ini"><svg class="i i-sm"><use href="#i-pin"/></svg></span>
+        <span class="grow"><span class="title" style="display:block">Field duty, Mukono</span><span class="sub">Fri 4 Dec</span></span>
+        <span class="pill pill-green">Approved</span>
+      </a>
+    </section>
+
+    <!-- One alert, from the Standing Orders -->
+    <section class="card card-pad" aria-label="Reminder" style="display:flex;gap:12px;align-items:flex-start">
+      <span class="ini warn"><svg class="i i-sm"><use href="#i-alert"/></svg></span>
+      <div class="gap8" style="flex:1">
+        <p class="b">18 annual leave days end on 31 December</p>
+        <p class="t-sup muted">Take them, or ask to carry them into 2027 by 15 December.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab on" href="Phone-Home-Staff.html" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a class="tab" href="#leave"><svg class="i"><use href="#i-calendar"/></svg>Leave</a>
+    <a class="tab" href="Phone-OutOfOffice.html"><svg class="i"><use href="#i-out"/></svg>Out of office</a>
+    <a class="tab" href="#me"><svg class="i"><use href="#i-user"/></svg>Me</a>
+  </nav>
+</div>
+</body>
+</html>

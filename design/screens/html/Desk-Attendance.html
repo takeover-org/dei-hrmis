@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance · DEI Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="desk">
+  <header class="appbar">
+    <a class="brand" href="Desk-HR-Home.html"><span class="plate"><img src="assets/dei-mark.png" alt=""></span>Staff Portal</a>
+    <span class="div"></span>
+    <nav class="menu" aria-label="Main">
+      <a href="Desk-HR-Home.html">Home</a>
+      <a href="Desk-Staff.html">Staff</a>
+      <a href="Desk-Leave.html">Leave</a>
+      <a class="on" href="Desk-Attendance.html" aria-current="page">Attendance</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="right">
+      <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Search staff or requests<kbd>/</kbd></div>
+      <a class="round" href="#notifications" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></a>
+      <span class="me" aria-label="Agnes Nansubuga, HR Officer">AN</span>
+    </div>
+  </header>
+  <div class="flag"><i></i><i></i><i></i></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-page">Attendance</h1>
+        <p class="muted" style="margin-top:4px">Today, Monday 7 December · from the fingerprint machine, last update 8:40</p>
+      </div>
+      <div class="acts">
+        <div class="seg compact" role="tablist" style="width:260px">
+          <button class="on" role="tab" aria-selected="true">Today</button>
+          <button role="tab" aria-selected="false">This month</button>
+        </div>
+        <a class="btn btn-filled" href="#monthly-report"><svg class="i i-sm"><use href="#i-download"/></svg>November report</a>
+      </div>
+    </div>
+
+    <section class="dtiles" aria-label="Today in numbers">
+      <div class="card dtile"><span class="lab">Signed in</span><span class="num">44 <small>of 58</small></span></div>
+      <div class="card dtile"><span class="lab">Came after 8:00</span><span class="num">6</span></div>
+      <div class="card dtile"><span class="lab">On leave or official duty</span><span class="num">9</span></div>
+      <div class="card dtile"><span class="lab">Not signed in, no reason</span><span class="num">5</span></div>
+    </section>
+
+    <section class="card" aria-label="Register">
+      <div class="toolbar">
+        <div class="left">
+          <span class="sel-box">All departments <svg class="i i-sm"><use href="#i-down"/></svg></span>
+          <div class="chips">
+            <button class="chip on">Everyone <span class="n">58</span></button>
+            <button class="chip">Late <span class="n">6</span></button>
+            <button class="chip">Not signed in <span class="n">5</span></button>
+          </div>
+        </div>
+        <span class="t-sup muted">Heads of Unit confirm their unit by 10:00</span>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Name</th><th>Department</th><th>Signed in</th><th>Signed out</th><th>Today</th><th>Confirmed by Head of Unit</th></tr></thead>
+        <tbody>
+          <tr><td><span class="who"><span class="ini">RA</span>Ruth Akello</span></td><td>Finance and Admin.</td><td>7:41</td><td class="muted">Not yet</td><td><span class="pill pill-green">On time</span></td><td>Yes</td></tr>
+          <tr><td><span class="who"><span class="ini">SA</span>Sarah Atim</span></td><td>Ethics</td><td>7:48</td><td class="muted">Not yet</td><td><span class="pill pill-green">On time</span></td><td>Yes</td></tr>
+          <tr><td><span class="who"><span class="ini">JK</span>Joseph Kato</span></td><td>Ethics</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill pill-plain">Sick leave</span></td><td>Yes</td></tr>
+          <tr><td><span class="who"><span class="ini">BM</span>Brian Mugisha</span></td><td>Finance and Admin.</td><td>8:24</td><td class="muted">Not yet</td><td><span class="pill pill-amber">Late, 24 min</span></td><td class="muted">Waiting</td></tr>
+          <tr><td><span class="who"><span class="ini">GN</span>Grace Nakato</span></td><td>Ethics</td><td>7:52</td><td class="muted">Not yet</td><td><span class="pill pill-green">On time</span></td><td>Yes</td></tr>
+          <tr><td><span class="who"><span class="ini">PO</span>Peter Okello</span></td><td>Ethics</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill pill-green">Field duty, Mukono</span></td><td>Yes</td></tr>
+          <tr><td><span class="who"><span class="ini">AS</span>Alex Ssemanda</span></td><td>Pornography Control Committee</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill pill-red">Not signed in</span></td><td class="muted">Waiting</td></tr>
+        </tbody>
+      </table>
+      <div class="pager"><span>1 to 7 of 58</span><span style="display:flex;gap:8px"><a class="round light" href="#prev" aria-label="Previous page"><svg class="i"><use href="#i-left"/></svg></a><a class="round light" href="#next" aria-label="Next page"><svg class="i"><use href="#i-right"/></svg></a></span></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leave · DEI Staff Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="desk">
+  <header class="appbar">
+    <a class="brand" href="Desk-HR-Home.html"><span class="plate"><img src="assets/dei-mark.png" alt=""></span>Staff Portal</a>
+    <span class="div"></span>
+    <nav class="menu" aria-label="Main">
+      <a href="Desk-HR-Home.html">Home</a>
+      <a href="Desk-Staff.html">Staff</a>
+      <a class="on" href="Desk-Leave.html" aria-current="page">Leave</a>
+      <a href="Desk-Attendance.html">Attendance</a>
+      <a href="#reports">Reports</a>
+    </nav>
+    <div class="right">
+      <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Search staff or requests<kbd>/</kbd></div>
+      <a class="round" href="#notifications" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></a>
+      <span class="me" aria-label="Agnes Nansubuga, HR Officer">AN</span>
+    </div>
+  </header>
+  <div class="flag"><i></i><i></i><i></i></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-page">Leave</h1>
+        <p class="muted" style="margin-top:4px">3 to approve · 5 people on leave today · as at 8:40</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-tonal" href="#leave-roster">2027 leave roster</a>
+      </div>
+    </div>
+
+    <div class="split">
+      <section class="card" aria-label="Leave requests">
+        <div class="toolbar">
+          <div class="left">
+            <span class="sel-box">All departments <svg class="i i-sm"><use href="#i-down"/></svg></span>
+            <div class="chips">
+              <button class="chip on">To approve <span class="n">3</span></button>
+              <button class="chip">On leave now <span class="n">5</span></button>
+              <button class="chip">All this year</button>
+            </div>
+          </div>
+          <span class="t-sup muted">Oldest first</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Name</th><th>Type</th><th>Dates</th><th class="num">Days</th><th>Recommended by</th></tr></thead>
+          <tbody>
+            <tr><td><span class="who"><span class="ini">JK</span>Joseph Kato</span></td><td>Sick leave</td><td>3 to 8 Dec</td><td class="num">4</td><td>Sarah Atim, 4 Dec</td></tr>
+            <tr class="sel"><td><span class="who"><span class="ini">GN</span>Grace Nakato</span></td><td>Annual leave</td><td>14 to 18 Dec</td><td class="num">5</td><td>Sarah Atim, today</td></tr>
+            <tr><td><span class="who"><span class="ini">BM</span>Brian Mugisha</span></td><td>Annual leave</td><td>21 Dec to 8 Jan</td><td class="num">10</td><td>Henry Wasswa, today</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="card panel" aria-label="Grace Nakato, annual leave">
+        <div class="panel-top">
+          <div class="panel-id">
+            <span class="ini">GN</span>
+            <div><h2 class="t-h2">Grace Nakato</h2><p class="t-sup muted">Senior Ethics Officer · Ethics</p></div>
+            <a class="round light panel-x" href="Desk-Leave.html" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></a>
+          </div>
+          <p style="display:flex;gap:8px;align-items:center"><span class="pill pill-amber">Waiting for HR</span><span class="t-sup muted">Annual leave · 5 working days</span></p>
+          <div class="facts">
+            <div><p class="lab">First day off</p><p class="val">Mon 14 Dec</p></div>
+            <div><p class="lab">Back at work</p><p class="val">Mon 21 Dec</p></div>
+            <div><p class="lab">Left after this</p><p class="val">13 of 30 days</p></div>
+            <div><p class="lab">Covered by</p><p class="val">Peter Okello</p></div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div style="padding:16px 20px" class="gap12">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span class="ini warn"><svg class="i i-sm"><use href="#i-users"/></svg></span>
+            <div class="gap8"><p class="b">Also away in Ethics</p><p class="t-sup muted">Joseph Kato, annual leave, 16 to 17 Dec</p></div>
+          </div>
+          <div class="tl">
+            <div class="tl-item"><span class="tl-dot done"><svg class="i i-sm"><use href="#i-check"/></svg></span><div><p class="b">Grace applied</p><p class="t-sup muted">Today 9:02</p></div></div>
+            <div class="tl-item"><span class="tl-dot done"><svg class="i i-sm"><use href="#i-check"/></svg></span><div><p class="b">Sarah Atim recommended</p><p class="t-sup muted">Head of Ethics · today 9:40</p></div></div>
+            <div class="tl-item"><span class="tl-dot now"><svg class="i i-sm"><use href="#i-clock"/></svg></span><div><p class="b">You approve it</p><p class="t-sup muted">HR office</p></div></div>
+          </div>
+        </div>
+        <div style="padding:4px 20px 20px;display:grid;grid-template-columns:1fr 2fr;gap:10px">
+          <a class="btn btn-tonal" href="#return">Send back</a>
+          <a class="btn btn-filled" href="#approved">Approve leave</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

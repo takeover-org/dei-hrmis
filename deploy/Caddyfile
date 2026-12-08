@@ -1,0 +1,9 @@
+# SITE_ADDRESS is set in .env, for example staff.dei.go.ug. With a public name pointing at this server and ports 80 and
+# 443 open, Caddy gets and renews a free HTTPS certificate by itself. See docs/DEPLOY.md for other cases.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy app:3000
+}
