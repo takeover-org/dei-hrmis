@@ -1,5 +1,5 @@
 /* Sample data for development and demos. Every person here is made up.
-   Phone numbers use the fictional block +256 700 000 xxx. Refuses to run against a non-local database. */
+   Phone numbers use the fictional block +256 700 000 xxx. Refuses a non-local database unless it is a named demo one. */
 import { PrismaPg } from "@prisma/adapter-pg";
 import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -13,8 +13,13 @@ import { seal } from "../src/lib/auth/seal";
 import { DEPARTMENTS, ENTITLEMENT, FA_UNITS, HOLIDAYS, LEAVE_TYPES, SETTINGS } from "./reference";
 
 const url = process.env.DATABASE_URL ?? "";
-if (!/@(localhost|127\.0\.0\.1)[:/]/.test(url)) {
-  console.error("Seed refused: DATABASE_URL is not a local database.");
+// This wipes and refills every table. An online demo database is allowed only when asked for explicitly
+// (SEED_DEMO=yes) and only if the database's name contains "demo", so a real database is never touched.
+const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+const dbName = url.match(/\/([^/?]+)(\?|$)/)?.[1] ?? "";
+const isDemo = process.env.SEED_DEMO === "yes" && /demo/i.test(dbName);
+if (!isLocal && !isDemo) {
+  console.error('Seed refused: DATABASE_URL is not a local database. For an online demo database, name it with "demo" and set SEED_DEMO=yes.');
   process.exit(1);
 }
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
