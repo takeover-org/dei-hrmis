@@ -9,7 +9,11 @@ function client(): PrismaClient {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set");
   // kept on globalThis: one connection pool per server process (and it survives hot reloads in development)
-  return (globalForDb.db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) }));
+  return (globalForDb.db = new PrismaClient({
+    adapter: new PrismaPg({ connectionString }),
+    // a hosted database that sleeps when idle (e.g. Neon's free plan) needs a few seconds to wake for the first visitor
+    transactionOptions: { maxWait: 10_000, timeout: 15_000 },
+  }));
 }
 
 // Connects on first use, not when the module loads, so the site can be built (e.g. on Vercel) before a database exists.

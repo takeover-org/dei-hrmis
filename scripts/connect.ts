@@ -14,5 +14,5 @@ export function connect() {
     console.error("DATABASE_URL is not set.");
     process.exit(1);
   }
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }), transactionOptions: { maxWait: 30_000, timeout: 60_000 } });
 }

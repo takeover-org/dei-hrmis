@@ -21,7 +21,8 @@ if (!isLocal && !isDemo) {
   console.error(`Seed refused: this is not a local database. It wipes every table, so to fill an online demo database, confirm its name: SEED_DEMO=${dbName || "<database name>"}`);
   process.exit(1);
 }
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+// generous waits: an online demo database may be asleep (Neon free plan) and far away
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }), transactionOptions: { maxWait: 30_000, timeout: 120_000 } });
 
 export const SAMPLE_PASSWORD = "Sample-Pass-2026"; // development only; every sample account must change it
 // Development only: the two-step key for the sample HR, Permanent Secretary and administrator accounts, so a demo
