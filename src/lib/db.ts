@@ -4,11 +4,19 @@ import { PrismaClient } from "@/generated/prisma/client";
 
 const globalForDb = globalThis as unknown as { db?: PrismaClient };
 
-function create() {
+function client(): PrismaClient {
+  if (globalForDb.db) return globalForDb.db;
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set");
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // kept on globalThis: one connection pool per server process (and it survives hot reloads in development)
+  return (globalForDb.db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) }));
 }
 
-export const db = globalForDb.db ?? create();
-if (process.env.NODE_ENV !== "production") globalForDb.db = db;
+// Connects on first use, not when the module loads, so the site can be built (e.g. on Vercel) before a database exists.
+export const db = new Proxy({} as PrismaClient, {
+  get(_, prop) {
+    const c = client();
+    const v = Reflect.get(c, prop, c);
+    return typeof v === "function" ? v.bind(c) : v;
+  },
+});

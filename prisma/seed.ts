@@ -1,5 +1,5 @@
 /* Sample data for development and demos. Every person here is made up.
-   Phone numbers use the fictional block +256 700 000 xxx. Refuses a non-local database unless it is a named demo one. */
+   Phone numbers use the fictional block +256 700 000 xxx. Refuses a non-local database unless its name is typed as confirmation. */
 import { PrismaPg } from "@prisma/adapter-pg";
 import { randomUUID } from "node:crypto";
 import { hash } from "@node-rs/argon2";
@@ -12,13 +12,13 @@ import { writeStored } from "../src/lib/storage/store";
 import { DEPARTMENTS, ENTITLEMENT, FA_UNITS, HOLIDAYS, LEAVE_TYPES, SETTINGS } from "./reference";
 
 const url = process.env.DATABASE_URL ?? "";
-// This wipes and refills every table. An online demo database is allowed only when asked for explicitly
-// (SEED_DEMO=yes) and only if the database's name contains "demo", so a real database is never touched.
+// This wipes and refills every table. An online demo database is allowed only when its exact name is typed
+// as confirmation (SEED_DEMO=<database name>), so a real database is never wiped by accident.
 const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
 const dbName = url.match(/\/([^/?]+)(\?|$)/)?.[1] ?? "";
-const isDemo = process.env.SEED_DEMO === "yes" && /demo/i.test(dbName);
+const isDemo = !!dbName && process.env.SEED_DEMO === dbName;
 if (!isLocal && !isDemo) {
-  console.error('Seed refused: DATABASE_URL is not a local database. For an online demo database, name it with "demo" and set SEED_DEMO=yes.');
+  console.error(`Seed refused: this is not a local database. It wipes every table, so to fill an online demo database, confirm its name: SEED_DEMO=${dbName || "<database name>"}`);
   process.exit(1);
 }
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
