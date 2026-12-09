@@ -35,10 +35,16 @@ test("HR adds the fingerprint file and the register fills from it", async ({ pag
   const day = kampalaToday();
   const [y, m, d] = day.split("-");
   const csv = `AC-No.,Name,Time\n0118,Joseph,${d}/${m}/${y} 07:41:00\n999,Unknown,${d}/${m}/${y} 07:50:00\n`;
-  await page.getByLabel("Fingerprint file (CSV)").setInputFiles({ name: "machine.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+  await page.getByLabel(/Fingerprint file/).setInputFiles({ name: "machine.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
   await page.getByRole("button", { name: "Add file" }).click();
   await expect(page.getByRole("status")).toContainText("Added. 1 sign-in days");
   await expect(page.getByRole("status")).toContainText("machine numbers 999");
+
+  // the file the BioPro SA40 saves to a USB flash drive: no headings, tab-separated
+  const dat = `       118\t${day} 17:12:40\t1\t1\t1\t0\n`;
+  await page.getByLabel(/Fingerprint file/).setInputFiles({ name: "1_attlog.dat", mimeType: "application/octet-stream", buffer: Buffer.from(dat) });
+  await page.getByRole("button", { name: "Add file" }).click();
+  await expect(page.getByRole("status")).toContainText("Added. 1 sign-in days from 1 rows");
 });
 
 test("HR adds a staff member, who must choose a password at first sign-in", async ({ page }) => {

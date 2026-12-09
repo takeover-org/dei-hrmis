@@ -1,14 +1,10 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { writeStored } from "@/lib/storage/store";
 
-// Staff files live on the server's disk, outside the web root, under random names.
-// They are only ever served through /files/[id], which checks who is asking.
-// Read at run time, never at build time: the build's file tracer must not follow these paths (it would copy the whole
-// project, uploaded files included, into the server build). The turbopackIgnore comments tell it so.
-const root = () => path.resolve(/* turbopackIgnore: true */ process.env.FILE_STORAGE_DIR || "storage");
-const inRoot = (key: string) => path.join(/* turbopackIgnore: true */ root(), key);
+// Staff files and CVs are kept under random names, on the server's disk or in private Vercel Blob storage
+// (src/lib/storage/store.ts). They are only ever served through /files/[id] and the CV route, which check who is asking.
+export { readStored } from "@/lib/storage/store";
 export const MAX_BYTES = 10 * 1024 * 1024;
 
 const KINDS: { mime: string; ext: string; magic: (b: Buffer) => boolean }[] = [
@@ -25,14 +21,8 @@ export async function storeFile(file: File): Promise<{ storageKey: string; mimeT
   const kind = KINDS.find((k) => k.magic(buf));
   if (!kind) throw new Error("Only PDF, JPG and PNG files can be added.");
   const storageKey = `${randomUUID()}.${kind.ext}`;
-  await mkdir(/* turbopackIgnore: true */ root(), { recursive: true });
-  await writeFile(/* turbopackIgnore: true */ inRoot(storageKey), buf, { flag: "wx" });
+  await writeStored(storageKey, buf, kind.mime);
   return { storageKey, mimeType: kind.mime, sizeBytes: buf.length };
-}
-
-export async function readStored(storageKey: string): Promise<Buffer> {
-  if (!/^[0-9a-f-]{36}\.(pdf|jpg|png)$/.test(storageKey)) throw new Error("bad key");
-  return readFile(/* turbopackIgnore: true */ inRoot(storageKey));
 }
 
 export const DOCUMENT_CATEGORIES = [

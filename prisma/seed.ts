@@ -1,15 +1,14 @@
 /* Sample data for development and demos. Every person here is made up.
    Phone numbers use the fictional block +256 700 000 xxx. Refuses a non-local database unless it is a named demo one. */
 import { PrismaPg } from "@prisma/adapter-pg";
-import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
-import path from "node:path";
 import { hash } from "@node-rs/argon2";
 import { PrismaClient } from "../src/generated/prisma/client";
 import type { Gender, Role, Terms } from "../src/generated/prisma/enums";
 import { addDays, dateOf, todayYmd, weekday, yearOf, type Ymd } from "../src/lib/dates";
 import { countWorkingDays, lastDayBefore } from "../src/lib/leave/rules";
 import { seal } from "../src/lib/auth/seal";
+import { writeStored } from "../src/lib/storage/store";
 import { DEPARTMENTS, ENTITLEMENT, FA_UNITS, HOLIDAYS, LEAVE_TYPES, SETTINGS } from "./reference";
 
 const url = process.env.DATABASE_URL ?? "";
@@ -219,21 +218,22 @@ async function main() {
   ] });
 
   // ---- staff files: small sample PDFs; a few files are left incomplete so the alerts have something to show ----
-  const dir = path.resolve(process.env.FILE_STORAGE_DIR || "./storage");
-  await mkdir(dir, { recursive: true });
   const pdf = Buffer.from("%PDF-1.4\n% Sample document for the DEI Staff Portal (made up)\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
   const required = ["Appointment letter", "Academic certificates", "National ID copy", "Next of kin form"];
   const docs = [];
+  const uploads: (() => Promise<void>)[] = [];
   let j = 0;
   for (const p of people) {
     j++;
     for (const category of required) {
       if ((j % 11 === 0 && category === "Next of kin form") || (j % 13 === 0 && category === "Academic certificates")) continue;
       const storageKey = `${randomUUID()}.pdf`;
-      await writeFile(path.join(dir, storageKey), pdf);
+      uploads.push(() => writeStored(storageKey, pdf, "application/pdf"));
       docs.push({ staffId: id(`${p.first} ${p.last}`), category, title: category, storageKey, mimeType: "application/pdf", sizeBytes: pdf.length, restricted: category === "National ID copy", uploadedById: hr.id });
     }
   }
+  // ten at a time: quick on disk, and keeps Vercel Blob uploads for the online demo to a minute or so
+  for (let k = 0; k < uploads.length; k += 10) await Promise.all(uploads.slice(k, k + 10).map((u) => u()));
   await db.staffDocument.createMany({ data: docs });
 
   // ---- fingerprint sign-ins for the last two weeks and today (made up) ----
